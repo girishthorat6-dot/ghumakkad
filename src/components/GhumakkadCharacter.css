@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Reusable GhumakkadCharacter Mascot & 2.5D Rig Styles
+   ========================================================================== */
+
+.dada-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Floating Fixed Companion */
+.dada-wrapper--floating {
+  position: fixed;
+  right: clamp(0.9rem, 2.2vw, 1.75rem);
+  bottom: clamp(0.9rem, 2.2vw, 1.5rem);
+  z-index: 60;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.dada-wrapper--floating .dada-bubble,
+.dada-wrapper--floating .dada-stage {
+  pointer-events: auto;
+}
+
+.dada-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.22s ease, transform 0.28s var(--ease-out-expo);
+}
+
+.dada-stage.is-ready {
+  opacity: 1;
+}
+
+.dada-rig-frame {
+  position: relative;
+  width: 100%;
+  perspective: 950px;
+}
+
+.dada-img,
+.dada-layer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.dada-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.dada-layer--body {
+  z-index: 1;
+}
+
+.dada-head-rig {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  will-change: transform;
+}
+
+.dada-layer--sclera {
+  z-index: 1;
+}
+
+.dada-iris-sprite {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.dada-blink-lid {
+  position: absolute;
+  z-index: 3;
+  background: linear-gradient(to bottom, #e8945c 0%, #dc834c 82%, #240d05 100%);
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.dada-layer--head {
+  z-index: 4;
+}
+
+.dada-stage--floating {
+  width: clamp(92px, 9.5vw, 118px);
+  cursor: pointer;
+  filter: drop-shadow(0 12px 24px rgba(25, 53, 34, 0.18));
+}
+
+.dada-stage--floating:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.dada-stage--hero {
+  width: clamp(200px, 21vw, 258px);
+  cursor: default;
+  filter: drop-shadow(0 18px 30px rgba(17, 38, 24, 0.24));
+}
+
+.dada-stage--cta {
+  width: clamp(180px, 20vw, 240px);
+  cursor: default;
+  filter: drop-shadow(0 14px 26px rgba(25, 53, 34, 0.14));
+}
+
+.dada-stage--guide {
+  width: clamp(145px, 15vw, 190px);
+  cursor: default;
+  filter: drop-shadow(0 12px 22px rgba(25, 53, 34, 0.12));
+}
+
+/* Speech Bubble */
+.dada-bubble {
+  position: relative;
+  background-color: #ffffff;
+  color: #193522;
+  border: 2px solid #193522;
+  border-radius: 18px;
+  padding: 0.65rem 1rem;
+  box-shadow: 0 8px 22px rgba(25, 53, 34, 0.1);
+  max-width: 245px;
+  margin-bottom: 0.45rem;
+}
+
+.dada-bubble--floating {
+  padding-right: 1.9rem;
+}
+
+.dada-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  right: 34px;
+  width: 14px;
+  height: 14px;
+  background-color: #ffffff;
+  border-right: 2px solid #193522;
+  border-bottom: 2px solid #193522;
+  transform: rotate(45deg);
+}
+
+.dada-bubble--hero,
+.dada-bubble--cta,
+.dada-bubble--guide {
+  max-width: 270px;
+  margin-bottom: 0.4rem;
+}
+
+.dada-bubble--hero::after,
+.dada-bubble--cta::after,
+.dada-bubble--guide::after {
+  right: 50%;
+  transform: translateX(50%) rotate(45deg);
+}
+
+.dada-bubble__name {
+  display: block;
+  font-family: var(--font-accent);
+  font-size: 1.05rem;
+  line-height: 1;
+  color: #e65c36;
+  margin-bottom: 0.18rem;
+}
+
+.dada-bubble__text {
+  font-size: 0.87rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #193522;
+}
+
+.dada-bubble__close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.45rem;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(25, 53, 34, 0.08);
+  color: #193522;
+  font-size: 1rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease;
+}
+
+.dada-bubble__close:hover {
+  background: rgba(230, 92, 54, 0.2);
+}
+
+/* Minimized Pill */
+.dada-minimized-pill {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #fbcb3e;
+  background-color: #193522;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  box-shadow: 0 14px 30px rgba(25, 53, 34, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.dada-minimized-pill:hover {
+  transform: translateY(-2px);
+  background-color: #e65c36;
+  border-color: #e65c36;
+}
+
+.dada-minimized-pill__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #a8c957;
+  box-shadow: 0 0 0 3px rgba(168, 201, 87, 0.3);
+}
+
+@media (max-width: 720px) {
+  .dada-wrapper--floating {
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  .dada-bubble--floating {
+    max-width: 200px;
+    padding: 0.55rem 1.7rem 0.55rem 0.8rem;
+  }
+
+  .dada-stage--floating {
+    width: 78px;
+  }
+}

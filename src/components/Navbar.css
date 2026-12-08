@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Compact Ghumakkad Navigation Bar (Logo Left, 4 Links Right)
+   ========================================================================== */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--nav-height);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.navbar__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: none;
+  padding: 0.2rem 0;
+  flex-shrink: 0;
+}
+
+.navbar__logo-img {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: 170px;
+  object-fit: contain;
+}
+
+.navbar__right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.navbar__link {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #193522;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.navbar__link:hover {
+  background-color: #f4f6f4;
+  color: #e65c36;
+}
+
+.navbar__link.is-active {
+  background-color: #f4f6f4;
+  font-weight: 700;
+}
+
+.navbar__link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0.15rem;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 2.5px;
+  border-radius: 2px;
+  background-color: #e65c36;
+}
+
+.navbar__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #cfd6d2;
+  background: #ffffff;
+  padding: 0 10px;
+}
+
+.navbar__burger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #193522;
+  border-radius: 2px;
+  transition: transform 0.2s ease;
+}
+
+.navbar__burger.is-open span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.navbar__burger.is-open span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+.navbar__mobile {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ffffff;
+  z-index: 65;
+  padding-block: 1.5rem 2.5rem;
+  overflow-y: auto;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.navbar__mobile-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.navbar__mobile-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  text-align: left;
+}
+
+.navbar__mobile-link span {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #193522;
+}
+
+.navbar__mobile-link small {
+  font-size: 0.84rem;
+  color: #4b5e52;
+}
+
+.navbar__mobile-link.is-active {
+  border-color: #e65c36;
+}
+
+@media (max-width: 980px) {
+  .navbar__links {
+    gap: 0.25rem;
+  }
+
+  .navbar__link {
+    padding: 0.42rem 0.68rem;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 780px) {
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__burger {
+    display: flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .navbar__inner {
+    gap: 0.5rem;
+  }
+
+  .navbar__logo-img {
+    height: 36px;
+    max-width: 138px;
+  }
+
+  .navbar__burger {
+    width: 38px;
+    height: 38px;
+    padding: 0 9px;
+  }
+}
